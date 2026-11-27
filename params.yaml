@@ -1,0 +1,8 @@
+# Settings for the feature extraction step.
+# Keeping numbers here (instead of inside the code) makes experiments easy:
+# change a value, run the step again, and compare the results.
+extract_features:
+  mini_batch_kmeans:
+    n_clusters: 30     # how many regions we split New York City into
+    n_init: 10         # how many different starting positions are tried before training
+    random_state: 42   # fixed seed, so every run gives the same regions

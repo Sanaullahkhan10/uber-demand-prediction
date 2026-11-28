@@ -6,3 +6,8 @@ extract_features:
     n_clusters: 30     # how many regions we split New York City into
     n_init: 10         # how many different starting positions are tried before training
     random_state: 42   # fixed seed, so every run gives the same regions
+
+# Settings for counting the pickups per region and time slot.
+build_resampled_data:
+  ewma:
+    alpha: 0.4         # how much the newest slots count in the recent average (higher = newest slots count more)

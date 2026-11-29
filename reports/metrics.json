@@ -1,0 +1,8 @@
+{
+    "train_rows": 172680,
+    "test_rows": 89280,
+    "train_mape": 0.2787,
+    "test_mape": 0.26,
+    "baseline_copy_lag_1_test_mape": 0.2436,
+    "baseline_avg_pickups_test_mape": 0.3178
+}

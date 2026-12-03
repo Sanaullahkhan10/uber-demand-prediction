@@ -137,10 +137,14 @@ stages:
       size: 2215
     - path: src/models/evaluate.py
       hash: md5
-      md5: 952a2d12f182565314124993d68e574b
-      size: 4513
+      md5: a226c5c38a5eb9f83870850ff3858f4d
+      size: 8578
     outs:
     - path: reports/metrics.json
       hash: md5
       md5: fa03f9961c1a1c12ea0805322057e9e4
       size: 199
+    - path: run_information.json
+      hash: md5
+      md5: d5f09db318579d2809f7a43a239ef6e0
+      size: 158

@@ -73,6 +73,8 @@ stages:
       - data/processed/test.csv
       - models/encoder.joblib
       - models/model.joblib
+    outs:
+      - run_information.json
     metrics:
       - reports/metrics.json:
           cache: false

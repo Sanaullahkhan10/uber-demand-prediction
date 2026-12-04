@@ -167,3 +167,31 @@ stages:
       hash: md5
       md5: 08536a962cb87b1ff34faaf5ae13e85e
       size: 2058
+  make_plot_data:
+    cmd: python -m src.data.make_plot_data
+    deps:
+    - path: data/interim/df_without_outliers.csv
+      hash: md5
+      md5: 918c25023b80fe4ccc97aa60e16d48bd
+      size: 1925476331
+    - path: models/mb_kmeans.joblib
+      hash: md5
+      md5: d1c054b2e91eda23f4eeac711e337112
+      size: 1576
+    - path: models/scaler.joblib
+      hash: md5
+      md5: c594403cc59f2a811e3d8e7fbbec0d76
+      size: 919
+    - path: src/data/make_plot_data.py
+      hash: md5
+      md5: eabfa52ee0a9798793329cf59a9bf28e
+      size: 3614
+    params:
+      params.yaml:
+        make_plot_data.random_state: 42
+        make_plot_data.sample_size: 15000
+    outs:
+    - path: data/external/plot_data.csv
+      hash: md5
+      md5: b0912857f772fc0e87cf542662fb4a1e
+      size: 608436

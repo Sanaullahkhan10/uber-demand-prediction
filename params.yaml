@@ -11,3 +11,8 @@ extract_features:
 build_resampled_data:
   ewma:
     alpha: 0.4         # how much the newest slots count in the recent average (higher = newest slots count more)
+
+# Settings for the map data of the app (a random sample of pickup locations).
+make_plot_data:
+  sample_size: 15000   # how many pickup locations are drawn on the map
+  random_state: 42     # fixed seed, so every run picks the same locations

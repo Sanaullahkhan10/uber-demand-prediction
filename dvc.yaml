@@ -88,3 +88,18 @@ stages:
       - src/models/register_model.py
       - src/tracking.py
       - run_information.json
+
+
+  # Step 8: make the map data for the app (a random sample of pickup locations with their regions)
+  make_plot_data:
+    cmd: python -m src.data.make_plot_data
+    deps:
+      - src/data/make_plot_data.py
+      - data/interim/df_without_outliers.csv
+      - models/scaler.joblib
+      - models/mb_kmeans.joblib
+    params:
+      - make_plot_data.sample_size
+      - make_plot_data.random_state
+    outs:
+      - data/external/plot_data.csv

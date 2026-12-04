@@ -79,3 +79,12 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+
+  # Step 7: register the model in the MLflow model registry
+  # (this stage has no output file, it only writes to the registry on DagsHub)
+  register_model:
+    cmd: python -m src.models.register_model
+    deps:
+      - src/models/register_model.py
+      - src/tracking.py
+      - run_information.json

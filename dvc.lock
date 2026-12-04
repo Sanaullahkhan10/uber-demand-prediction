@@ -152,3 +152,18 @@ stages:
       hash: md5
       md5: 6efdeec2954ed6ae616d3af0697d6aa7
       size: 158
+  register_model:
+    cmd: python -m src.models.register_model
+    deps:
+    - path: run_information.json
+      hash: md5
+      md5: 6efdeec2954ed6ae616d3af0697d6aa7
+      size: 158
+    - path: src/models/register_model.py
+      hash: md5
+      md5: 03284c8f8bc4b71b57ab12b889b06345
+      size: 3109
+    - path: src/tracking.py
+      hash: md5
+      md5: 08536a962cb87b1ff34faaf5ae13e85e
+      size: 2058

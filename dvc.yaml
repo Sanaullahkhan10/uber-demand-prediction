@@ -66,9 +66,10 @@ stages:
 
   # Step 6: measure the model
   evaluate:
-    cmd: python src/models/evaluate.py
+    cmd: python -m src.models.evaluate
     deps:
       - src/models/evaluate.py
+      - src/tracking.py
       - data/processed/train.csv
       - data/processed/test.csv
       - models/encoder.joblib

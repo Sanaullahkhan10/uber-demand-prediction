@@ -17,18 +17,20 @@ What this script does:
    model itself to MLflow on DagsHub.
 6. Saves the address of the logged model in run_information.json, so the
    next steps (registering the model, the tests) know which model to use.
+
+Run it from the project folder with: python -m src.models.evaluate
 """
 
 import json
 import logging
-import os
 from pathlib import Path
 
 import joblib
 import mlflow
 import pandas as pd
-from dotenv import load_dotenv
 from sklearn.metrics import mean_absolute_percentage_error
+
+from src.tracking import connect_to_mlflow
 
 # Print progress messages with a time stamp while the script is running
 logging.basicConfig(
@@ -44,38 +46,6 @@ TARGET_COLUMN = "total_pickups"
 EXPERIMENT_NAME = "DVC Pipeline"
 RUN_NAME = "model"
 MODEL_NAME = "demand_prediction"
-
-
-def connect_to_mlflow(root_path):
-    """
-    Point MLflow to our DagsHub repository.
-
-    The settings come from the private .env file (see .env.example).
-    When the script runs somewhere else (for example on GitHub Actions),
-    the same settings can be given as normal environment variables.
-    """
-
-    # Read the .env file (if there is no .env file, nothing happens)
-    load_dotenv(root_path / ".env")
-
-    # Make sure all settings are there
-    needed_settings = ["DAGSHUB_REPO_OWNER", "DAGSHUB_REPO_NAME", "DAGSHUB_USER_TOKEN"]
-    for setting_name in needed_settings:
-        if not os.environ.get(setting_name):
-            raise ValueError(f"The setting {setting_name} is missing. Put it in the .env file (see .env.example).")
-
-    owner = os.environ["DAGSHUB_REPO_OWNER"]
-    repo_name = os.environ["DAGSHUB_REPO_NAME"]
-    token = os.environ["DAGSHUB_USER_TOKEN"]
-
-    # MLflow reads the login from these two environment variables.
-    # On DagsHub the user name is the login and the token is the password.
-    os.environ["MLFLOW_TRACKING_USERNAME"] = owner
-    os.environ["MLFLOW_TRACKING_PASSWORD"] = token
-
-    tracking_address = f"https://dagshub.com/{owner}/{repo_name}.mlflow"
-    mlflow.set_tracking_uri(tracking_address)
-    return tracking_address
 
 
 def load_table(path):
@@ -118,7 +88,7 @@ def save_json(data, path):
 
 
 def main():
-    # This file lives in <project>/src/models/, so we go up two levels to find the project folder
+    # This file lives in <project>/src/models/, so we go up three levels to find the project folder
     root_path = Path(__file__).resolve().parent.parent.parent
     train_path = root_path / "data" / "processed" / "train.csv"
     test_path = root_path / "data" / "processed" / "test.csv"
@@ -171,7 +141,7 @@ def main():
     logger.info(f"Metrics saved to {metrics_path}")
 
     # 7. Connect to DagsHub and send everything to MLflow
-    tracking_address = connect_to_mlflow(root_path)
+    tracking_address = connect_to_mlflow()
     logger.info(f"MLflow address: {tracking_address}")
     mlflow.set_experiment(EXPERIMENT_NAME)
 

@@ -117,7 +117,7 @@ stages:
       md5: 5bcc6a52773e1df5bcf1eda9becca65a
       size: 2215
   evaluate:
-    cmd: python src/models/evaluate.py
+    cmd: python -m src.models.evaluate
     deps:
     - path: data/processed/test.csv
       hash: md5
@@ -137,8 +137,12 @@ stages:
       size: 2215
     - path: src/models/evaluate.py
       hash: md5
-      md5: a226c5c38a5eb9f83870850ff3858f4d
-      size: 8578
+      md5: b6252b089d0b8bfb7a597bb49d2ee54b
+      size: 7337
+    - path: src/tracking.py
+      hash: md5
+      md5: 08536a962cb87b1ff34faaf5ae13e85e
+      size: 2058
     outs:
     - path: reports/metrics.json
       hash: md5
@@ -146,5 +150,5 @@ stages:
       size: 199
     - path: run_information.json
       hash: md5
-      md5: d5f09db318579d2809f7a43a239ef6e0
+      md5: 6efdeec2954ed6ae616d3af0697d6aa7
       size: 158

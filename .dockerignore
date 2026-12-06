@@ -1,0 +1,15 @@
+# Block everything by default ...
+*
+
+# ... and allow only the files that the Dockerfile needs.
+# This way a secret like the .env file can never end up in the image.
+!Dockerfile
+!requirements-docker.txt
+!app.py
+!src/__init__.py
+!src/tracking.py
+!data/external/plot_data.csv
+!data/processed/test.csv
+!models/encoder.joblib
+!models/scaler.joblib
+!models/mb_kmeans.joblib

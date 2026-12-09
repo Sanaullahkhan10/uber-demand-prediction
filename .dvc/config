@@ -1,0 +1,5 @@
+[core]
+    remote = s3remote
+['remote "s3remote"']
+    url = s3://uber-demand-prediction-dvc-k7x2q
+    region = ap-south-1
